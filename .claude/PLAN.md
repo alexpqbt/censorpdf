@@ -1,7 +1,7 @@
 # censorpdf — MVP plan
 
 ## Scope
-- Input: one text-based English PDF.
+- Input: one text-based English PDF, targeting Philippine resumes.
 - Output: censored PDF — text deleted and black box drawn, all images removed, hidden data scrubbed.
 - Optional review: `--dry-run` writes a JSON detection list; `--apply` produces the PDF from an edited list.
 
@@ -30,7 +30,7 @@
    - Every image box (`page.get_image_rects`) → redaction annotation.
    - `apply_redactions()` on every page.
 5. **Clean.** `doc.scrub()` (metadata, XMP, links, JavaScript, embedded files, form fields), then `doc.save(out, garbage=4, deflate=True)`.
-6. **Verify.** Reopen output. If any detected string is still found in its text → exit code 1.
+6. **Verify.** Reopen output. If `page.search_for` (same matching as step 4) still finds any detected string → exit code 1.
 
 ## CLI
 ```
@@ -44,9 +44,11 @@ JSON format: list of `{"category": ..., "text": ...}`. No positions stored; reco
 ```
 src/censorpdf/
   cli.py        # argparse, orchestration
-  detect.py     # name / labeled-field / school rules
+  constants.py  # regex patterns, label categories, provinces, phone region
+  detect.py     # name / labeled-field / location / school / company / contact rules
   redact.py     # search, redaction, image removal, scrub, save, verify
 tests/
+  conftest.py
   make_fixtures.py
   test_detect.py
   test_redact.py
