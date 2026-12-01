@@ -45,6 +45,7 @@ tests/
   make_fixtures.py
   test_detect.py
   test_redact.py
+  test_cli.py
 ```
 
 ## Tests

@@ -34,9 +34,9 @@ Works on a given list of strings, so it can be tested before detection exists.
 - [x] Tests: each fixture's known PII is detected.
 
 ## 5. CLI (`cli.py`)
-- [ ] Change `pyproject.toml` script to `censorpdf = "censorpdf.cli:main"`; clear `__init__.py` stub.
-- [ ] `censorpdf input.pdf -o output.pdf`: load → detect → redact → clean → verify; print counts per category; exit 1 on verify failure or scanned PDF.
-- [ ] Test: end-to-end on each fixture (known PII absent from output).
+- [x] Change `pyproject.toml` script to `censorpdf = "censorpdf.cli:main"`; clear `__init__.py` stub.
+- [x] `censorpdf input.pdf -o output.pdf`: load → detect → redact → clean → verify; print counts per category; exit 1 on verify failure or scanned PDF.
+- [x] Test: end-to-end on each fixture (known PII absent from output).
 
 ## 6. Review flow (`cli.py`)
 - [ ] `--dry-run -j detections.json`: write `[{"category", "text"}]`, no PDF.
