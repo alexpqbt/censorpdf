@@ -47,3 +47,34 @@ Works on a given list of strings, so it can be tested before detection exists.
 - [x] Run all fixtures manually and inspect outputs visually.
 - [x] Update README if behavior differs from it.
 - [x] Update `pyproject.toml` description.
+
+---
+
+# Branch `no-presidio`
+
+Goal: see how censorship works without Presidio. Replace only email, phone, URL with regex; detect employers with a company-suffix rule; remove Presidio and the spaCy model. Each task ends with an output check reviewed by the user. Constants go in `src/censorpdf/constants.py`.
+
+Not replaced (no longer detected): person names other than the largest-font line, LOCATION, SSN, credit card, IBAN, passport, driver's license.
+
+## 8. Constants file
+- [ ] Move `ENTITIES`, `NLP_CONFIG`, `LABELED`, `SCHOOL` from `detect.py` to `constants.py`; tests must still pass.
+
+## 9. Contact regex rules (`detect.py`)
+- [ ] `EMAIL`, `PHONE`, `URL` patterns in `constants.py`.
+- [ ] Detector returning `EMAIL_ADDRESS`, `PHONE_NUMBER`, `URL`; URL must not match inside an email.
+- [ ] Tests: fixture email, phone, URL detected by the regex detector alone.
+
+## 10. Company-suffix rule (`detect.py`)
+- [ ] `COMPANY` pattern in `constants.py`: capitalized words ending in Inc, Corp, Corporation, LLC, Ltd, GmbH, Company, Group.
+- [ ] Tests: `Acme Corporation` detected; `Python`, `SQL` not detected.
+
+## 11. Remove Presidio
+- [ ] Remove `_presidio`, `ENTITIES`, `NLP_CONFIG`.
+- [ ] `uv remove presidio-analyzer en-core-web-lg`.
+- [ ] Update tests: fixture SSN is no longer expected to be censored.
+- [ ] Output check: dry-run diff vs baseline (`reduce-false-positives` task 8) + rendered PDF.
+
+## 12. Wrap-up
+- [ ] README: installation size, detected categories, limitations.
+- [ ] `PLAN.md`: detection section.
+- [ ] Full test run.
