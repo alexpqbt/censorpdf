@@ -7,7 +7,7 @@
 
 ## Stack
 - Python 3.12, managed with uv.
-- Runtime: `pymupdf` (use `import pymupdf`, not the deprecated `fitz`), `presidio-analyzer`, spaCy `en_core_web_lg` 3.8.0 (direct-URL dependency in `pyproject.toml`).
+- Runtime: `pymupdf` only (use `import pymupdf`, not the deprecated `fitz`).
 - Dev: `pytest`, `reportlab` (test fixtures only).
 - CLI: built-in `argparse`.
 
@@ -15,11 +15,12 @@
 1. **Load + check.** Open PDF. If no page has extractable text → exit with "scanned PDFs not supported".
 2. **Extract.** Full text per page.
 3. **Detect** → list of `(category, text)`:
-   - Presidio with ORGANIZATION enabled (ignored by default config): PERSON, EMAIL_ADDRESS, PHONE_NUMBER, URL, LOCATION, ORGANIZATION, CREDIT_CARD, IBAN_CODE, US_SSN, US_PASSPORT, US_DRIVER_LICENSE. Spans nested inside a larger span are dropped.
-   - Name rule: largest-font line on page 1 (catches all-caps names spaCy misses).
-   - Labeled-field rule: regex `(Address|Date of Birth|DOB|Age|Nationality|Citizenship|Marital Status|Gender|Religion|Visa)\s*:` captures the rest of the line. Value removed, label kept. `Address` is included because Presidio has no street-address recognizer.
+   - Rules only (no NLP model):
+   - Name rule: largest-font line on page 1.
+   - Labeled-field rule: regex `(Address|Date of Birth|DOB|Age|Nationality|Citizenship|Marital Status|Gender|Religion|Visa)\s*:` captures the rest of the line. Value removed, label kept.
    - School rule: regex for names ending in `University|College|Institute|School|Academy`.
-   - DATE_TIME is not requested from Presidio (it would remove employment dates); date of birth comes from the labeled-field rule.
+   - Planned: email/phone/URL regex rules; company-suffix rule for employers.
+   - Not detected: other person names, cities, SSN, credit card, IBAN, passport, driver's license.
 4. **Redact.**
    - For each detected string, `page.search_for(text)` on every page → `add_redact_annot(fill=black)`.
    - Every image box (`page.get_image_rects`) → redaction annotation.
@@ -39,7 +40,7 @@ JSON format: list of `{"category": ..., "text": ...}`. No positions stored; reco
 ```
 src/censorpdf/
   cli.py        # argparse, orchestration
-  detect.py     # Presidio setup, name / demographics / school rules
+  detect.py     # name / labeled-field / school rules
   redact.py     # search, redaction, image removal, scrub, save, verify
 tests/
   make_fixtures.py
@@ -53,8 +54,7 @@ tests/
 - Assert known fake PII is absent from output text, no images remain, metadata and links are empty.
 
 ## Accepted MVP limitations
-- spaCy may tag technology names ("AWS", "Salesforce") as ORG → redacted. Use `--dry-run`.
-- LOCATION also removes city names in job entries.
+- Rule-based detection misses anything without a recognizable pattern or label. Use `--dry-run` + `--apply` to add missed items.
 - A detected string split across a line break may not be found by `search_for`; step 6 reports it as a failure.
 - Undetected items are not removed, and step 6 cannot catch them.
 

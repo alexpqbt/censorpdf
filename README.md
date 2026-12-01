@@ -26,7 +26,7 @@ Redacted text is deleted from the PDF (not just covered) and replaced with a bla
 uv sync
 ```
 
-This creates `.venv` and installs all dependencies, including the spaCy `en_core_web_lg` model (~400 MB download).
+This creates `.venv` and installs all dependencies.
 
 ## Usage
 
