@@ -11,9 +11,9 @@ Source: `.claude/PLAN.md`. Each task ends in a runnable/testable state. Do them 
 - [x] pytest fixture (`tests/conftest.py`) that generates the PDFs into a temp dir.
 
 ## 2. Load + extract (`redact.py`)
-- [ ] `load(path)`: open with `pymupdf`; raise an error if no page has extractable text ("scanned PDFs not supported").
-- [ ] `extract_text(doc)`: list of page texts.
-- [ ] Test: fixture loads; image-only PDF is rejected.
+- [x] `load(path)`: open with `pymupdf`; raise an error if no page has extractable text ("scanned PDFs not supported").
+- [x] `extract_text(doc)`: list of page texts.
+- [x] Test: fixture loads; image-only PDF is rejected.
 
 ## 3. Redact + clean + verify (`redact.py`)
 Works on a given list of strings, so it can be tested before detection exists.
