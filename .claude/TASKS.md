@@ -39,9 +39,9 @@ Works on a given list of strings, so it can be tested before detection exists.
 - [x] Test: end-to-end on each fixture (known PII absent from output).
 
 ## 6. Review flow (`cli.py`)
-- [ ] `--dry-run -j detections.json`: write `[{"category", "text"}]`, no PDF.
-- [ ] `--apply detections.json -o output.pdf`: skip detection, redact listed strings.
-- [ ] Test: dry-run → delete one entry → apply → that text remains, others removed.
+- [x] `--dry-run -j detections.json`: write `[{"category", "text"}]`, no PDF.
+- [x] `--apply detections.json -o output.pdf`: skip detection, redact listed strings.
+- [x] Test: dry-run → delete one entry → apply → that text remains, others removed.
 
 ## 7. Wrap-up
 - [ ] Run all fixtures manually and inspect outputs visually.
