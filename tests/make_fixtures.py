@@ -14,20 +14,22 @@ from reportlab.pdfgen import canvas
 
 # Known fake PII embedded in every fixture. Tests assert these are removed.
 PII = {
-    "name": "Jane Doe",
-    "email": "jane.doe@example.com",
-    "phone": "(212) 555-0147",
-    "url": "linkedin.com/in/janedoe",
-    "address": "123 Maple Street, Springfield, IL 62704",
-    "ssn": "536-22-1234",
-    "dob": "14 March 1990",
-    "nationality": "Canadian",
+    "name": "Juan dela Cruz",
+    "email": "juan.delacruz@example.com",
+    "phone": "0917 123 4567",
+    "url": "linkedin.com/in/juandelacruz",
+    "address": "12 Mabini St., Quezon City 1105",
+    "tin": "123-456-789-000",
+    "dob": "March 14, 1990",
+    "civil_status": "Single",
+    "nationality": "Filipino",
     "employer": "Acme Corporation",
-    "school": "Riverside University",
+    "location": "Makati City, Metro Manila, Philippines",
+    "school": "Polytechnic University of the Philippines",
 }
 
-# PII the detector is expected to find. No SSN detector without Presidio.
-DETECTED_PII = {k: v for k, v in PII.items() if k != "ssn"}
+# PII the detector is expected to find. Government IDs (TIN) are not detected.
+DETECTED_PII = {k: v for k, v in PII.items() if k != "tin"}
 
 WIDTH, HEIGHT = A4
 MARGIN = 50
@@ -44,11 +46,12 @@ def _draw_lines(c, x, y, lines):
 def _contact_lines():
     return [
         f"Email: {PII['email']}",
-        f"Phone: {PII['phone']}",
+        f"Mobile: {PII['phone']}",
         f"Web: {PII['url']}",
         f"Address: {PII['address']}",
-        f"SSN: {PII['ssn']}",
-        f"Date of Birth: {PII['dob']}",
+        f"TIN: {PII['tin']}",
+        f"Birthdate: {PII['dob']}",
+        f"Civil Status: {PII['civil_status']}",
         f"Nationality: {PII['nationality']}",
     ]
 
@@ -56,11 +59,13 @@ def _contact_lines():
 def _body_lines():
     return [
         "Experience",
-        f"Software Engineer, {PII['employer']}, 2018 - 2023",
+        f"Software Engineer, {PII['employer']}",
+        f"{PII['location']}, 2018 - 2023",
         "Built data pipelines in Python and SQL.",
         "",
         "Education",
-        f"BSc Computer Science, {PII['school']}, 2014 - 2018",
+        "BSc Computer Science, 2014 - 2018",
+        PII["school"],
         "",
         "Skills",
         "Python, SQL, Docker, Git",
