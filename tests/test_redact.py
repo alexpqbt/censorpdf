@@ -46,3 +46,9 @@ def test_redact_save_verify(resumes, tmp_path, layout):
 
 def test_verify_reports_remaining_text(resumes):
     assert verify(resumes["single_column"], [PII["email"]]) == [PII["email"]]
+
+
+def test_verify_matches_like_redact(resumes):
+    # search_for ignores case, so a detection differing only in case is still reported.
+    upper = PII["email"].upper()
+    assert verify(resumes["single_column"], [upper]) == [upper]

@@ -34,7 +34,6 @@ def save(doc, path):
 
 
 def verify(path, texts):
-    """Return the texts that are still present in the PDF at path."""
+    """Return the texts still present in the PDF at path, matched like redact() does."""
     with pymupdf.open(path) as doc:
-        content = "".join(extract_text(doc))
-    return [text for text in texts if text in content]
+        return [text for text in texts if any(page.search_for(text) for page in doc)]
