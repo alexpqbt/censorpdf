@@ -125,8 +125,8 @@ Not replaced (no longer detected): person names other than the largest-font line
 - [x] All tests pass; rendered fixture looks the same as before.
 
 ## 17. `--dry-run FILE`
-- [ ] `--dry-run` takes the JSON path as its value (like `--apply JSON`); remove `-j/--json` and its manual check.
-- [ ] Update CLI tests and README usage.
+- [x] `--dry-run` takes the JSON path as its value (like `--apply JSON`); remove `-j/--json` and its manual check.
+- [x] Update CLI tests and README usage.
 
 ## 18. `verify()` uses `search_for`
 - [ ] Match with `page.search_for` (same as `redact`) instead of Python `in`.
