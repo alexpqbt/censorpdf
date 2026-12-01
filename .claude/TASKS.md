@@ -112,7 +112,32 @@ Not replaced (no longer detected): person names other than the largest-font line
 - [x] Output check: dry-run diff vs task 13.
   - No change on fixtures (13 → 13).
 
-## 15. Wrap-up
+## 15. Phone detection with `phonenumbers`
+- [ ] `uv add phonenumbers`.
+- [ ] Replace the `PHONE` regex with `phonenumbers.PhoneNumberMatcher(text, "PH")`; remove `PHONE` from `constants.py` (keep the region `"PH"` as a constant).
+- [ ] Existing phone tests pass unchanged (PH mobile, PH landline, `+` international; TIN, SSS, years, ZIP not matched).
+- [ ] Output check: dry-run diff vs task 14.
+
+## 16. Fixtures with PyMuPDF
+- [ ] Rewrite `tests/make_fixtures.py` with PyMuPDF (`insert_text`, `insert_image` from a `Pixmap`, `set_metadata`, `insert_link`); same layouts, text, metadata, link, photo.
+- [ ] `uv remove --dev reportlab` (Pillow goes with it).
+- [ ] All tests pass; rendered fixture looks the same as before.
+
+## 17. `--dry-run FILE`
+- [ ] `--dry-run` takes the JSON path as its value (like `--apply JSON`); remove `-j/--json` and its manual check.
+- [ ] Update CLI tests and README usage.
+
+## 18. `verify()` uses `search_for`
+- [ ] Match with `page.search_for` (same as `redact`) instead of Python `in`.
+- [ ] Test: a detection that differs only in case from the PDF text is reported if still present.
+
+## 19. Simplify de-duplication in `detect()`
+- [ ] Replace the `seen` loop with a dict + `setdefault`; behavior unchanged (first category wins, order kept, empty values dropped).
+
+## 20. Reuse `extract_text()`
+- [ ] `detect()` uses `redact.extract_text()` instead of its own page-text join.
+
+## 21. Wrap-up
 - [ ] README: installation size, detected categories, limitations.
 - [ ] `PLAN.md`: detection section.
 - [ ] Full test run.
