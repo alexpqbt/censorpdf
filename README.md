@@ -71,5 +71,5 @@ The program exits with code 1 if any detected text is still present in the outpu
 
 ## Author's Comment
 
-Playing around with Claude Code to test what it feels like to have the power of the sun on my hands. This is project will be my first test run of the future.
+Playing around with Claude Code to test what it feels like to have the power of the sun on my hands. This project will be my first test run of the future.
 
