@@ -13,3 +13,28 @@ def load(path):
 def extract_text(doc):
     """Return the text of each page."""
     return [page.get_text() for page in doc]
+
+
+def redact(doc, texts):
+    """Black out every occurrence of each text and every image, removing the content."""
+    for page in doc:
+        for text in texts:
+            for rect in page.search_for(text):
+                page.add_redact_annot(rect, fill=(0, 0, 0))
+        for img in page.get_images():
+            for rect in page.get_image_rects(img[0]):
+                page.add_redact_annot(rect, fill=(0, 0, 0))
+        page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_REMOVE)
+
+
+def save(doc, path):
+    """Remove hidden data (metadata, links, JavaScript, attachments, form fields) and save."""
+    doc.scrub()
+    doc.save(path, garbage=4, deflate=True)
+
+
+def verify(path, texts):
+    """Return the texts that are still present in the PDF at path."""
+    with pymupdf.open(path) as doc:
+        content = "".join(extract_text(doc))
+    return [text for text in texts if text in content]
