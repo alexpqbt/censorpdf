@@ -44,6 +44,6 @@ Works on a given list of strings, so it can be tested before detection exists.
 - [x] Test: dry-run → delete one entry → apply → that text remains, others removed.
 
 ## 7. Wrap-up
-- [ ] Run all fixtures manually and inspect outputs visually.
-- [ ] Update README if behavior differs from it.
-- [ ] Update `pyproject.toml` description.
+- [x] Run all fixtures manually and inspect outputs visually.
+- [x] Update README if behavior differs from it.
+- [x] Update `pyproject.toml` description.
