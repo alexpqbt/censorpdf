@@ -60,9 +60,9 @@ Not replaced (no longer detected): person names other than the largest-font line
 - [x] Move `LABELED`, `SCHOOL` from `detect.py` to `constants.py`; tests must still pass.
 
 ## 9. Contact regex rules (`detect.py`)
-- [ ] `EMAIL`, `PHONE`, `URL` patterns in `constants.py`.
-- [ ] Detector returning `EMAIL_ADDRESS`, `PHONE_NUMBER`, `URL`; URL must not match inside an email.
-- [ ] Tests: fixture email, phone, URL detected by the regex detector alone.
+- [x] `EMAIL`, `PHONE`, `URL` patterns in `constants.py`.
+- [x] Detector returning `EMAIL_ADDRESS`, `PHONE_NUMBER`, `URL`; URL must not match inside an email.
+- [x] Tests: fixture email, phone, URL detected by the regex detector alone.
 
 ## 10. Company-suffix rule (`detect.py`)
 - [ ] `COMPANY` pattern in `constants.py`: capitalized words ending in Inc, Corp, Corporation, LLC, Ltd, GmbH, Company, Group.
