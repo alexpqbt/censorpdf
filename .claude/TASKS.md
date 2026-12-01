@@ -77,10 +77,11 @@ Not replaced (no longer detected): person names other than the largest-font line
   - 17 → 9 detections per fixture, 0 false positives. Removed: 5 false positives (`SSN`, `Python`, `SQL`, `Docker`, `Git`), 2 redundant address parts, and the real SSN `536-22-1234` (now visible in output).
 
 ## 12. Phone formats (`constants.py`)
-- [ ] Extend `PHONE` to match numbers without separators (`2125550147`, `+12125550147`).
-- [ ] Extend `PHONE` to match international numbers with a country code and varied grouping (`+44 20 7946 0958`, `+49 30 123456`).
-- [ ] Tests: new formats detected; `536-22-1234`, `2018 - 2023`, `IL 62704`, 9-digit and 5-digit numbers not detected.
-- [ ] Output check: dry-run diff vs task 11 + rendered PDF.
+- [x] Extend `PHONE` to match numbers without separators (`2125550147`, `+12125550147`).
+- [x] Extend `PHONE` to match international numbers with a country code and varied grouping (`+44 20 7946 0958`, `+49 30 123456`).
+- [x] Tests: new formats detected; `536-22-1234`, `2018 - 2023`, `IL 62704`, 9-digit and 5-digit numbers not detected.
+- [x] Output check: dry-run diff vs task 11 + rendered PDF.
+  - No change on fixtures (9 → 9); fixtures only contain a US-format phone. New formats covered by unit tests.
 
 ## 13. Locations (`constants.py`, `detect.py`)
 - [ ] `CITY_STATE` pattern: capitalized city words + `, ` + US state abbreviation (`Springfield, IL`, `New York, NY`). Category `LOCATION`.
