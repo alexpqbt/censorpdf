@@ -57,7 +57,7 @@ Goal: see how censorship works without Presidio. Replace only email, phone, URL 
 Not replaced (no longer detected): person names other than the largest-font line, LOCATION, SSN, credit card, IBAN, passport, driver's license.
 
 ## 8. Constants file
-- [ ] Move `ENTITIES`, `NLP_CONFIG`, `LABELED`, `SCHOOL` from `detect.py` to `constants.py`; tests must still pass.
+- [ ] Move `LABELED`, `SCHOOL` from `detect.py` to `constants.py`; tests must still pass.
 
 ## 9. Contact regex rules (`detect.py`)
 - [ ] `EMAIL`, `PHONE`, `URL` patterns in `constants.py`.
@@ -69,8 +69,9 @@ Not replaced (no longer detected): person names other than the largest-font line
 - [ ] Tests: `Acme Corporation` detected; `Python`, `SQL` not detected.
 
 ## 11. Remove Presidio
-- [ ] Remove `_presidio`, `ENTITIES`, `NLP_CONFIG`.
-- [ ] `uv remove presidio-analyzer en-core-web-lg`.
+- [x] Remove `_presidio`, `ENTITIES`, `NLP_CONFIG`.
+- [x] `uv remove presidio-analyzer en-core-web-lg`.
+- [x] Remove Presidio/spaCy references from README and `PLAN.md`.
 - [ ] Update tests: fixture SSN is no longer expected to be censored.
 - [ ] Output check: dry-run diff vs baseline (`reduce-false-positives` task 8) + rendered PDF.
 
