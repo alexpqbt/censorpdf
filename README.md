@@ -77,7 +77,7 @@ uv run pytest
 
 - Detection is rule-based and can miss items or censor too much. Use `--dry-run` to review. Known cases:
   - Missed: names other than the largest-font line, employers without a company suffix (e.g., "Jollibee"), cities without "City" and without a province/country after them, government IDs.
-  - Over-censored: a job title written directly before a place on the same line (e.g., `Software Engineer, Laguna` is censored as one location).
+  - Over-censored: a job title written directly before a place on the same line (e.g., `Software Engineer, Laguna` is censored as one location); capitalized words joined by "and" before a school name (e.g., `Python and Riverside University` is censored as one school).
 - Every occurrence of a detected text is censored anywhere in the document, case-insensitively.
 - Text split across a line break may not be found; the post-redaction check reports this as a failure.
 - Always inspect the output before sharing it.

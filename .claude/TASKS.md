@@ -106,9 +106,11 @@ Not replaced (no longer detected): person names other than the largest-font line
 - [x] Output check: 12 detections per fixture; only extra is `Quezon City` (part of the address, redundant); TIN visible.
 
 ## 14. School names with "and" (`constants.py`)
-- [ ] Allow lowercase `and` between capitalized words in `SCHOOL` (e.g. `University of Science and Technology`, `College of William and Mary`).
-- [ ] Tests: those examples detected in full; `Riverside University` still detected; a line like `Python and Riverside University` → only check and document what is matched.
-- [ ] Output check: dry-run diff vs task 13.
+- [x] Allow lowercase `and` between capitalized words in `SCHOOL` (e.g. `University of Science and Technology`, `College of William and Mary`).
+- [x] Tests: those examples detected in full; `Riverside University` still detected; a line like `Python and Riverside University` → only check and document what is matched.
+  - Documented: capitalized words joined by `and` before a school are included. `Python and Riverside University`, `Studied Python and Riverside University`, `BSc Computer Science and Riverside University` are matched in full; `Riverside University and Acme College` is matched as one name.
+- [x] Output check: dry-run diff vs task 13.
+  - No change on fixtures (13 → 13).
 
 ## 15. Wrap-up
 - [ ] README: installation size, detected categories, limitations.
