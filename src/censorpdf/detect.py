@@ -9,6 +9,7 @@ from censorpdf.constants import (
     PHONE_REGION,
     SCHOOL,
 )
+from censorpdf.redact import extract_text
 
 
 def _name(doc):
@@ -67,17 +68,14 @@ def _contacts(text):
 
 def detect(doc):
     """Return a deduplicated list of (category, text) found in the document."""
-    text = "\n".join(page.get_text() for page in doc)
+    text = "\n".join(extract_text(doc))
     found = (
         _name(doc) + _labeled(text) + _locations(text)
         + _schools(text) + _companies(text) + _contacts(text)
     )
 
-    seen = set()
-    result = []
+    # Deduplicate by text: first category wins, order is kept.
+    unique = {}
     for category, value in found:
-        value = value.strip()
-        if value and value not in seen:
-            seen.add(value)
-            result.append((category, value))
-    return result
+        unique.setdefault(value.strip(), category)
+    return [(category, value) for value, category in unique.items() if value]
