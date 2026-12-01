@@ -65,8 +65,8 @@ Not replaced (no longer detected): person names other than the largest-font line
 - [x] Tests: fixture email, phone, URL detected by the regex detector alone.
 
 ## 10. Company-suffix rule (`detect.py`)
-- [ ] `COMPANY` pattern in `constants.py`: capitalized words ending in Inc, Corp, Corporation, LLC, Ltd, GmbH, Company, Group.
-- [ ] Tests: `Acme Corporation` detected; `Python`, `SQL` not detected.
+- [x] `COMPANY` pattern in `constants.py`: capitalized words ending in Inc, Corp, Corporation, LLC, Ltd, GmbH, Company, Group.
+- [x] Tests: `Acme Corporation` detected; `Python`, `SQL` not detected.
 
 ## 11. Remove Presidio
 - [x] Remove `_presidio`, `ENTITIES`, `NLP_CONFIG`.
