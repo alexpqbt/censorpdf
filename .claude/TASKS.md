@@ -72,10 +72,29 @@ Not replaced (no longer detected): person names other than the largest-font line
 - [x] Remove `_presidio`, `ENTITIES`, `NLP_CONFIG`.
 - [x] `uv remove presidio-analyzer en-core-web-lg`.
 - [x] Remove Presidio/spaCy references from README and `PLAN.md`.
-- [ ] Update tests: fixture SSN is no longer expected to be censored.
-- [ ] Output check: dry-run diff vs baseline (`reduce-false-positives` task 8) + rendered PDF.
+- [x] Update tests: fixture SSN is no longer expected to be censored.
+- [x] Output check: dry-run diff vs baseline (`reduce-false-positives` task 8) + rendered PDF.
+  - 17 → 9 detections per fixture, 0 false positives. Removed: 5 false positives (`SSN`, `Python`, `SQL`, `Docker`, `Git`), 2 redundant address parts, and the real SSN `536-22-1234` (now visible in output).
 
-## 12. Wrap-up
+## 12. Phone formats (`constants.py`)
+- [ ] Extend `PHONE` to match numbers without separators (`2125550147`, `+12125550147`).
+- [ ] Extend `PHONE` to match international numbers with a country code and varied grouping (`+44 20 7946 0958`, `+49 30 123456`).
+- [ ] Tests: new formats detected; `536-22-1234`, `2018 - 2023`, `IL 62704`, 9-digit and 5-digit numbers not detected.
+- [ ] Output check: dry-run diff vs task 11 + rendered PDF.
+
+## 13. Locations (`constants.py`, `detect.py`)
+- [ ] `CITY_STATE` pattern: capitalized city words + `, ` + US state abbreviation (`Springfield, IL`, `New York, NY`). Category `LOCATION`.
+- [ ] Add `Location` and `City` to the `LABELED` rule (category `LOCATION`).
+- [ ] Fixtures: add a job location (`Seattle, WA`) to the experience line and to `PII`.
+- [ ] Tests: `Seattle, WA` and a `Location: ...` value detected; `Python, SQL` not detected.
+- [ ] Output check: dry-run diff vs task 12 + rendered PDF.
+
+## 14. School names with "and" (`constants.py`)
+- [ ] Allow lowercase `and` between capitalized words in `SCHOOL` (e.g. `University of Science and Technology`, `College of William and Mary`).
+- [ ] Tests: those examples detected in full; `Riverside University` still detected; a line like `Python and Riverside University` → only check and document what is matched.
+- [ ] Output check: dry-run diff vs task 13.
+
+## 15. Wrap-up
 - [ ] README: installation size, detected categories, limitations.
 - [ ] `PLAN.md`: detection section.
 - [ ] Full test run.
