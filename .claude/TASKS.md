@@ -17,12 +17,12 @@ Source: `.claude/PLAN.md`. Each task ends in a runnable/testable state. Do them 
 
 ## 3. Redact + clean + verify (`redact.py`)
 Works on a given list of strings, so it can be tested before detection exists.
-- [ ] `redact(doc, texts)`: `search_for` each string on every page → black redaction annotation.
-- [ ] Add redaction annotation over every image box (`get_image_rects`).
-- [ ] `apply_redactions()` on every page.
-- [ ] `doc.scrub()`, then `save(out, garbage=4, deflate=True)`.
-- [ ] `verify(out_path, texts)`: return strings still present in output text.
-- [ ] Tests: hard-coded PII strings absent from output; no images; metadata and links empty.
+- [x] `redact(doc, texts)`: `search_for` each string on every page → black redaction annotation.
+- [x] Add redaction annotation over every image box (`get_image_rects`).
+- [x] `apply_redactions()` on every page.
+- [x] `doc.scrub()`, then `save(out, garbage=4, deflate=True)`.
+- [x] `verify(out_path, texts)`: return strings still present in output text.
+- [x] Tests: hard-coded PII strings absent from output; no images; metadata and links empty.
 
 ## 4. Detection (`detect.py`)
 - [ ] Presidio `AnalyzerEngine` with `en_core_web_lg` and ORGANIZATION enabled; load once.
