@@ -43,7 +43,7 @@ uv run censorpdf input.pdf -o output.pdf
 Review detections before censoring:
 
 ```
-uv run censorpdf input.pdf --dry-run -j detections.json
+uv run censorpdf input.pdf --dry-run detections.json
 ```
 
 Edit `detections.json` — delete entries to keep that text, add entries to censor extra text. Only `text` is used for censoring; `category` is informational:

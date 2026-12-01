@@ -35,7 +35,7 @@
 ## CLI
 ```
 censorpdf input.pdf -o output.pdf
-censorpdf input.pdf --dry-run -j detections.json
+censorpdf input.pdf --dry-run detections.json
 censorpdf input.pdf --apply detections.json -o output.pdf
 ```
 JSON format: list of `{"category": ..., "text": ...}`. No positions stored; recomputed by search.

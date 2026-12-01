@@ -26,7 +26,7 @@ def test_dry_run_then_apply(resumes, tmp_path):
     detections = tmp_path / "detections.json"
     out = tmp_path / "out.pdf"
 
-    assert main([src, "--dry-run", "-j", str(detections)]) == 0
+    assert main([src, "--dry-run", str(detections)]) == 0
     entries = json.loads(detections.read_text(encoding="utf-8"))
     assert PII["employer"] in [e["text"] for e in entries]
 
@@ -41,7 +41,7 @@ def test_dry_run_then_apply(resumes, tmp_path):
     assert [k for k, v in DETECTED_PII.items() if k != "employer" and v in text] == []
 
 
-def test_dry_run_requires_json(resumes):
+def test_dry_run_requires_path(resumes):
     with pytest.raises(SystemExit):
         main([str(resumes["single_column"]), "--dry-run"])
 

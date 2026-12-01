@@ -15,15 +15,12 @@ def _parse_args(argv):
     parser.add_argument("input", help="text-based PDF to censor")
     parser.add_argument("-o", "--output", help="censored PDF to write")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--dry-run", action="store_true",
-                      help="write detections to a JSON file (-j) instead of censoring")
+    mode.add_argument("--dry-run", metavar="JSON",
+                      help="write detections to JSON instead of censoring")
     mode.add_argument("--apply", metavar="JSON",
                       help="censor the texts listed in JSON instead of detecting them")
-    parser.add_argument("-j", "--json", help="detections file to write with --dry-run")
     args = parser.parse_args(argv)
 
-    if args.dry_run and not args.json:
-        parser.error("--dry-run requires -j/--json")
     if not args.dry_run and not args.output:
         parser.error("-o/--output is required")
     return args
@@ -62,8 +59,8 @@ def main(argv=None):
         print(f"{category}: {count}")
 
     if args.dry_run:
-        _write_detections(args.json, detections)
-        print(f"wrote {args.json}")
+        _write_detections(args.dry_run, detections)
+        print(f"wrote {args.dry_run}")
         return 0
 
     texts = [text for _, text in detections]
