@@ -101,6 +101,10 @@ def test_companies(line, expected):
         "Polytechnic University of the Philippines",
         "De La Salle University",
         "University of Santo Tomas",
+        "University of Science and Technology",
+        "College of William and Mary",
+        "Eastern Visayas Agricultural and Technical College",
+        "Riverside University",
     ],
 )
 def test_schools(school):

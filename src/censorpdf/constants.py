@@ -65,11 +65,12 @@ PLACE_SEQUENCE = re.compile(
 LOCATION_PATTERNS = [PLACE_SEQUENCE, CITY]
 
 # Capitalized words ending in a school keyword, optionally followed by "of ..." / "of the ...".
-# Lowercase Spanish particles are allowed between words, e.g. "Ateneo de Manila University".
+# Lowercase "and" and Spanish particles are allowed between words, e.g.
+# "Ateneo de Manila University", "University of Science and Technology".
 SCHOOL = re.compile(
-    r"(?:[A-Z][\w&.'-]* (?:(?:de la|de|del|dela) )?)*"
+    r"(?:[A-Z][\w&.'-]* (?:(?:de la|de|del|dela|and) )?)*"
     r"(?:University|College|Institute|School|Academy)"
-    r"(?: of(?: the)?(?: [A-Z][\w&.'-]*)+)?"
+    r"(?: of(?: the)?(?: (?:and )?[A-Z][\w&.'-]*)+)?"
 )
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
