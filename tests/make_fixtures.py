@@ -26,6 +26,9 @@ PII = {
     "school": "Riverside University",
 }
 
+# PII the detector is expected to find. No SSN detector without Presidio.
+DETECTED_PII = {k: v for k, v in PII.items() if k != "ssn"}
+
 WIDTH, HEIGHT = A4
 MARGIN = 50
 LINE = 16

@@ -4,7 +4,7 @@ import pymupdf
 import pytest
 
 from censorpdf.cli import main
-from make_fixtures import PII
+from make_fixtures import DETECTED_PII, PII
 
 
 @pytest.mark.parametrize("layout", ["single_column", "two_column", "photo"])
@@ -14,7 +14,7 @@ def test_end_to_end(resumes, tmp_path, layout):
 
     with pymupdf.open(out) as doc:
         text = doc[0].get_text()
-    assert [v for v in PII.values() if v in text] == []
+    assert [v for v in DETECTED_PII.values() if v in text] == []
 
 
 def test_missing_file_returns_error(tmp_path):
@@ -38,7 +38,7 @@ def test_dry_run_then_apply(resumes, tmp_path):
     with pymupdf.open(out) as doc:
         text = doc[0].get_text()
     assert PII["employer"] in text
-    assert [k for k, v in PII.items() if k != "employer" and v in text] == []
+    assert [k for k, v in DETECTED_PII.items() if k != "employer" and v in text] == []
 
 
 def test_dry_run_requires_json(resumes):

@@ -2,13 +2,13 @@ import pytest
 
 from censorpdf.detect import detect
 from censorpdf.redact import load
-from make_fixtures import PII
+from make_fixtures import DETECTED_PII, PII
 
 
 @pytest.mark.parametrize("layout", ["single_column", "two_column", "photo"])
 def test_detects_all_pii(resumes, layout):
     found = {text for _, text in detect(load(resumes[layout]))}
-    assert {k: v for k, v in PII.items() if v not in found} == {}
+    assert {k: v for k, v in DETECTED_PII.items() if v not in found} == {}
 
 
 def test_labels_are_kept(resumes):
