@@ -57,7 +57,7 @@ Goal: see how censorship works without Presidio. Replace only email, phone, URL 
 Not replaced (no longer detected): person names other than the largest-font line, LOCATION, SSN, credit card, IBAN, passport, driver's license.
 
 ## 8. Constants file
-- [ ] Move `LABELED`, `SCHOOL` from `detect.py` to `constants.py`; tests must still pass.
+- [x] Move `LABELED`, `SCHOOL` from `detect.py` to `constants.py`; tests must still pass.
 
 ## 9. Contact regex rules (`detect.py`)
 - [ ] `EMAIL`, `PHONE`, `URL` patterns in `constants.py`.
