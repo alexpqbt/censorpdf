@@ -7,7 +7,7 @@
 
 ## Stack
 - Python 3.12, managed with uv.
-- Runtime: `pymupdf` only (use `import pymupdf`, not the deprecated `fitz`).
+- Runtime: `pymupdf` (use `import pymupdf`, not the deprecated `fitz`), `phonenumbers`.
 - Dev: `pytest`, `reportlab` (test fixtures only).
 - CLI: built-in `argparse`.
 
@@ -22,7 +22,8 @@
    - Place-sequence rule: `City, Province, Country`, `Province, Country`, `City, Country`, `City, Province`. Anchored on the country (`Philippines|Phils.|PH`) or on a province from `PROVINCES` to avoid matching comma-separated lists. Known false positive: a job title directly before the place on the same line is included (`Software Engineer, Laguna`).
    - School rule: names ending in `University|College|Institute|School|Academy`, with `de`/`del`/`dela`/`de la` particles and `of (the) ...`.
    - Company rule: names ending in `Inc|Corp|Corporation|LLC|Ltd|GmbH|Company|Group`, optional comma.
-   - Email, phone (PH mobile/landline, `+` international), URL (incl. `.ph`) rules.
+   - Email and URL (incl. `.ph`) regex rules.
+   - Phone: `phonenumbers.PhoneNumberMatcher` with default region `PH` (validated PH mobile/landline; any country with `+`).
    - Not detected: other person names, cities without "City", government IDs (SSS, TIN, PhilHealth, Pag-IBIG, UMID, PhilSys, passport), credit card, bank numbers.
 4. **Redact.**
    - For each detected string, `page.search_for(text)` on every page → `add_redact_annot(fill=black)`.

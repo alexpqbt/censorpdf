@@ -113,10 +113,11 @@ Not replaced (no longer detected): person names other than the largest-font line
   - No change on fixtures (13 → 13).
 
 ## 15. Phone detection with `phonenumbers`
-- [ ] `uv add phonenumbers`.
-- [ ] Replace the `PHONE` regex with `phonenumbers.PhoneNumberMatcher(text, "PH")`; remove `PHONE` from `constants.py` (keep the region `"PH"` as a constant).
-- [ ] Existing phone tests pass unchanged (PH mobile, PH landline, `+` international; TIN, SSS, years, ZIP not matched).
-- [ ] Output check: dry-run diff vs task 14.
+- [x] `uv add phonenumbers`.
+- [x] Replace the `PHONE` regex with `phonenumbers.PhoneNumberMatcher(text, "PH")`; remove `PHONE` from `constants.py` (keep the region `"PH"` as a constant).
+- [x] Existing phone tests pass unchanged (PH mobile, PH landline, `+` international; TIN, SSS, years, ZIP not matched).
+- [x] Output check: dry-run diff vs task 14.
+  - No change (13 → 13).
 
 ## 16. Fixtures with PyMuPDF
 - [ ] Rewrite `tests/make_fixtures.py` with PyMuPDF (`insert_text`, `insert_image` from a `Pixmap`, `set_metadata`, `insert_link`); same layouts, text, metadata, link, photo.
