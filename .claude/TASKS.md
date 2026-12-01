@@ -120,9 +120,9 @@ Not replaced (no longer detected): person names other than the largest-font line
   - No change (13 → 13).
 
 ## 16. Fixtures with PyMuPDF
-- [ ] Rewrite `tests/make_fixtures.py` with PyMuPDF (`insert_text`, `insert_image` from a `Pixmap`, `set_metadata`, `insert_link`); same layouts, text, metadata, link, photo.
-- [ ] `uv remove --dev reportlab` (Pillow goes with it).
-- [ ] All tests pass; rendered fixture looks the same as before.
+- [x] Rewrite `tests/make_fixtures.py` with PyMuPDF (`insert_text`, `insert_image` from a `Pixmap`, `set_metadata`, `insert_link`); same layouts, text, metadata, link, photo.
+- [x] `uv remove --dev reportlab` (Pillow goes with it).
+- [x] All tests pass; rendered fixture looks the same as before.
 
 ## 17. `--dry-run FILE`
 - [ ] `--dry-run` takes the JSON path as its value (like `--apply JSON`); remove `-j/--json` and its manual check.

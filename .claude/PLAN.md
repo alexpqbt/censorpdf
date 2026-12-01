@@ -8,7 +8,7 @@
 ## Stack
 - Python 3.12, managed with uv.
 - Runtime: `pymupdf` (use `import pymupdf`, not the deprecated `fitz`), `phonenumbers`.
-- Dev: `pytest`, `reportlab` (test fixtures only).
+- Dev: `pytest`. Test fixtures are generated with PyMuPDF.
 - CLI: built-in `argparse`.
 
 ## Pipeline
@@ -54,7 +54,7 @@ tests/
 ```
 
 ## Tests
-- 2–3 synthetic resumes generated with reportlab: single-column, two-column, one with a photo.
+- 3 synthetic resumes generated with PyMuPDF: single-column, two-column, one with a photo.
 - Assert known fake PII is absent from output text, no images remain, metadata and links are empty.
 
 ## Accepted MVP limitations
