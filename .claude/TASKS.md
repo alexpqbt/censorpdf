@@ -84,11 +84,26 @@ Not replaced (no longer detected): person names other than the largest-font line
   - No change on fixtures (9 → 9); fixtures only contain a US-format phone. New formats covered by unit tests.
 
 ## 13. Locations (`constants.py`, `detect.py`)
-- [ ] `CITY_STATE` pattern: capitalized city words + `, ` + US state abbreviation (`Springfield, IL`, `New York, NY`). Category `LOCATION`.
-- [ ] Add `Location` and `City` to the `LABELED` rule (category `LOCATION`).
-- [ ] Fixtures: add a job location (`Seattle, WA`) to the experience line and to `PII`.
-- [ ] Tests: `Seattle, WA` and a `Location: ...` value detected; `Python, SQL` not detected.
-- [ ] Output check: dry-run diff vs task 12 + rendered PDF.
+- [x] `CITY_STATE` pattern: capitalized city words + `, ` + US state abbreviation (`Springfield, IL`, `New York, NY`). Category `LOCATION`.
+- [x] Add `Location` and `City` to the `LABELED` rule (category `LOCATION`).
+- [x] Fixtures: add a job location (`Seattle, WA`) to the experience section (own line, to fit the two-column layout) and to `PII`.
+- [x] Tests: `Seattle, WA` and a `Location: ...` value detected; `Python, SQL` not detected.
+- [x] Output check: dry-run diff vs task 12 + rendered PDF.
+  - 9 → 11 detections per fixture: `+ Seattle, WA` (job location), `+ Springfield, IL` (part of the address, redundant).
+  - Superseded by task 13a: `CITY_STATE` replaced by the Philippine `CITY` rule.
+
+## 13a. Philippine conventions (replaces US-specific rules)
+- [x] Phone: replace US formats with PH mobile (`0917 123 4567`, `+63 917 …`) and landline (`(02) 8123 4567`); keep `+` international.
+- [x] URL: add `.ph` (e.g. `site.com.ph`).
+- [x] Location: replace `US_STATES`/`CITY_STATE` with `CITY` (`Quezon City`, `Makati City`).
+- [x] Location: `CITY_PROVINCE_COUNTRY` for `City, Province, Philippines|Phils.|PH`; fixture location changed to `Makati City, Metro Manila, Philippines` (12 → 13 detections).
+- [x] Location: generalized to `PLACE_SEQUENCE` (City/Province/Country variations), anchored on country or `PROVINCES` list. Known false positive: job title before the place (`Software Engineer, Laguna` fully matched).
+- [x] Labels: add Place of Birth, Birthdate, Birthday, Sex, Civil Status, Height, Weight, Father's/Mother's/Spouse's Name.
+- [x] School: allow `de`/`del`/`dela`/`de la` and `of the`.
+- [x] Company: allow comma before suffix (`Mabuhay Holdings, Inc.`).
+- [x] Government IDs not detected (user decision); fixture TIN expected to remain visible.
+- [x] Fixtures switched to Philippine fake data; README and `PLAN.md` updated.
+- [x] Output check: 12 detections per fixture; only extra is `Quezon City` (part of the address, redundant); TIN visible.
 
 ## 14. School names with "and" (`constants.py`)
 - [ ] Allow lowercase `and` between capitalized words in `SCHOOL` (e.g. `University of Science and Technology`, `College of William and Mary`).
