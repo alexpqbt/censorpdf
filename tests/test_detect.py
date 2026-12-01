@@ -39,3 +39,24 @@ def test_contacts_ignore_non_matches(text):
     from censorpdf.detect import _contacts
 
     assert [c for c in _contacts(text) if c[0] != "EMAIL_ADDRESS"] == []
+
+
+def test_company_suffix_rule(resumes):
+    found = {text for _, text in detect(load(resumes["single_column"]))}
+    assert PII["employer"] in found
+    assert {"Python", "SQL", "Docker", "Git"} & found == set()
+
+
+@pytest.mark.parametrize(
+    "line, expected",
+    [
+        ("Developer, Globex Inc., 2020", "Globex Inc."),
+        ("Analyst at Initech LLC", "Initech LLC"),
+        ("Built pipelines in Python and SQL.", None),
+    ],
+)
+def test_companies(line, expected):
+    from censorpdf.detect import _companies
+
+    found = [text for _, text in _companies(line)]
+    assert found == ([expected] if expected else [])

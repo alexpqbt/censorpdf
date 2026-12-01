@@ -30,3 +30,8 @@ CONTACT_PATTERNS = [
     ("PHONE_NUMBER", PHONE),
     ("URL", URL),
 ]
+
+# Capitalized words ending in a company suffix, e.g. "Acme Corporation", "Globex Inc.".
+COMPANY = re.compile(
+    r"(?:[A-Z][\w&'-]* )+(?:Inc|Corp|Corporation|LLC|Ltd|GmbH|Company|Group)\b\.?"
+)
