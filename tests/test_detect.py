@@ -34,7 +34,10 @@ def test_contacts_detected_by_regex(resumes):
     }
 
 
-@pytest.mark.parametrize("text", ["536-22-1234", "2018 - 2023", "IL 62704", "jane@example.com"])
+@pytest.mark.parametrize(
+    "text",
+    ["536-22-1234", "2018 - 2023", "IL 62704", "jane@example.com", "123456789", "62704"],
+)
 def test_contacts_ignore_non_matches(text):
     from censorpdf.detect import _contacts
 
@@ -60,3 +63,13 @@ def test_companies(line, expected):
 
     found = [text for _, text in _companies(line)]
     assert found == ([expected] if expected else [])
+
+
+@pytest.mark.parametrize(
+    "phone",
+    ["2125550147", "+12125550147", "+44 20 7946 0958", "+49 30 123456", "+1 (212) 555-0147"],
+)
+def test_phone_formats(phone):
+    from censorpdf.detect import _contacts
+
+    assert _contacts(f"Phone: {phone}") == [("PHONE_NUMBER", phone)]
