@@ -129,14 +129,16 @@ Not replaced (no longer detected): person names other than the largest-font line
 - [x] Update CLI tests and README usage.
 
 ## 18. `verify()` uses `search_for`
-- [ ] Match with `page.search_for` (same as `redact`) instead of Python `in`.
-- [ ] Test: a detection that differs only in case from the PDF text is reported if still present.
+- [x] Match with `page.search_for` (same as `redact`) instead of Python `in`.
+- [x] Test: a detection that differs only in case from the PDF text is reported if still present.
 
 ## 19. Simplify de-duplication in `detect()`
-- [ ] Replace the `seen` loop with a dict + `setdefault`; behavior unchanged (first category wins, order kept, empty values dropped).
+- [x] Replace the `seen` loop with a dict + `setdefault`; behavior unchanged (first category wins, order kept, empty values dropped).
+  - Dry-run JSON identical to task 15 (content and order).
 
 ## 20. Reuse `extract_text()`
-- [ ] `detect()` uses `redact.extract_text()` instead of its own page-text join.
+- [x] `detect()` uses `redact.extract_text()` instead of its own page-text join.
+  - Dry-run JSON identical to task 15.
 
 ## 21. Wrap-up
 - [ ] README: installation size, detected categories, limitations.
