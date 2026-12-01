@@ -12,3 +12,21 @@ SCHOOL = re.compile(
     r"(?:[A-Z][\w&.'-]* )*(?:University|College|Institute|School|Academy)"
     r"(?: of(?: [A-Z][\w&.'-]*)+)?"
 )
+
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+# US-style phone numbers with separators: (212) 555-0147, 212-555-0147, +1 212.555.0147.
+PHONE = re.compile(r"(?<!\d)(?:\+\d{1,3}[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]\d{3}[ .-]\d{4}(?!\d)")
+
+# Web addresses with a common top-level domain. The lookbehind stops matches
+# inside an email address (e.g. "example.com" in "jane@example.com").
+URL = re.compile(
+    r"(?<![@\w.-])(?:https?://)?(?:www\.)?[\w-]+(?:\.[\w-]+)*"
+    r"\.(?:com|org|net|io|dev|me|co|edu|gov)\b(?:/[^\s,;)]*)?"
+)
+
+CONTACT_PATTERNS = [
+    ("EMAIL_ADDRESS", EMAIL),
+    ("PHONE_NUMBER", PHONE),
+    ("URL", URL),
+]

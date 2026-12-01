@@ -1,4 +1,4 @@
-from censorpdf.constants import LABELED, SCHOOL
+from censorpdf.constants import CONTACT_PATTERNS, LABELED, SCHOOL
 
 
 def _name(doc):
@@ -27,10 +27,18 @@ def _schools(text):
     return [("ORGANIZATION", m[0]) for m in SCHOOL.finditer(text)]
 
 
+def _contacts(text):
+    return [
+        (category, m[0].rstrip("."))
+        for category, pattern in CONTACT_PATTERNS
+        for m in pattern.finditer(text)
+    ]
+
+
 def detect(doc):
     """Return a deduplicated list of (category, text) found in the document."""
     text = "\n".join(page.get_text() for page in doc)
-    found = _name(doc) + _labeled(text) + _schools(text)
+    found = _name(doc) + _labeled(text) + _schools(text) + _contacts(text)
 
     seen = set()
     result = []

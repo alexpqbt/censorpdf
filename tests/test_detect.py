@@ -20,3 +20,22 @@ def test_labels_are_kept(resumes):
 def test_employment_dates_are_kept(resumes):
     found = {text for _, text in detect(load(resumes["single_column"]))}
     assert "2018 - 2023" not in found
+
+
+def test_contacts_detected_by_regex(resumes):
+    from censorpdf.detect import _contacts
+    from censorpdf.redact import extract_text
+
+    text = "\n".join(extract_text(load(resumes["single_column"])))
+    assert set(_contacts(text)) == {
+        ("EMAIL_ADDRESS", PII["email"]),
+        ("PHONE_NUMBER", PII["phone"]),
+        ("URL", PII["url"]),
+    }
+
+
+@pytest.mark.parametrize("text", ["536-22-1234", "2018 - 2023", "IL 62704", "jane@example.com"])
+def test_contacts_ignore_non_matches(text):
+    from censorpdf.detect import _contacts
+
+    assert [c for c in _contacts(text) if c[0] != "EMAIL_ADDRESS"] == []
