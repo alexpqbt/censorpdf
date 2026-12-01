@@ -15,12 +15,15 @@
 1. **Load + check.** Open PDF. If no page has extractable text → exit with "scanned PDFs not supported".
 2. **Extract.** Full text per page.
 3. **Detect** → list of `(category, text)`:
-   - Rules only (no NLP model):
+   - Rules only (no NLP model), targeting Philippine resumes. All patterns in `constants.py`.
    - Name rule: largest-font line on page 1.
-   - Labeled-field rule: regex `(Address|Date of Birth|DOB|Age|Nationality|Citizenship|Marital Status|Gender|Religion|Visa)\s*:` captures the rest of the line. Value removed, label kept.
-   - School rule: regex for names ending in `University|College|Institute|School|Academy`.
-   - Planned: email/phone/URL regex rules; company-suffix rule for employers.
-   - Not detected: other person names, cities, SSN, credit card, IBAN, passport, driver's license.
+   - Labeled-field rule: `Label: value` lines (address, location, birthdate, place of birth, sex, civil status, nationality, height, weight, parents'/spouse's names, …). Value removed, label kept.
+   - City rule: capitalized words ending in `City` (e.g. `Quezon City`).
+   - Place-sequence rule: `City, Province, Country`, `Province, Country`, `City, Country`, `City, Province`. Anchored on the country (`Philippines|Phils.|PH`) or on a province from `PROVINCES` to avoid matching comma-separated lists. Known false positive: a job title directly before the place on the same line is included (`Software Engineer, Laguna`).
+   - School rule: names ending in `University|College|Institute|School|Academy`, with `de`/`del`/`dela`/`de la` particles and `of (the) ...`.
+   - Company rule: names ending in `Inc|Corp|Corporation|LLC|Ltd|GmbH|Company|Group`, optional comma.
+   - Email, phone (PH mobile/landline, `+` international), URL (incl. `.ph`) rules.
+   - Not detected: other person names, cities without "City", government IDs (SSS, TIN, PhilHealth, Pag-IBIG, UMID, PhilSys, passport), credit card, bank numbers.
 4. **Redact.**
    - For each detected string, `page.search_for(text)` on every page → `add_redact_annot(fill=black)`.
    - Every image box (`page.get_image_rects`) → redaction annotation.

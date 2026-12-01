@@ -4,13 +4,17 @@ A command-line tool that censors personal and sensitive information in resume/CV
 
 It detects and permanently removes:
 
-- **Contact info:** name, email, phone, address, URLs (LinkedIn, GitHub, portfolio)
-- **Government/financial IDs:** SSN, passport, driver's license, credit card, IBAN
-- **Demographics:** date of birth, age, nationality, citizenship, marital status, gender, religion, visa status
-- **Employer and school names**
+Detection targets Philippine resumes.
+
+- **Contact info:** name, email, Philippine mobile and landline numbers (plus `+`-prefixed international numbers), URLs including `.ph` domains, address
+- **Demographics:** birthdate, place of birth, age, sex/gender, civil status, nationality, citizenship, religion, height, weight, parents' and spouse's names
+- **Locations:** city names written with "City" (e.g., Quezon City, Makati City), and Philippine place sequences ending in a country (`Philippines`/`Phils.`/`PH`) or a province: `City, Province, Country`, `Province, Country`, `City, Country`, `City, Province` (e.g., Tagum, Davao del Norte)
+- **Employer and school names:** employers ending in Inc, Corp, Corporation, LLC, Ltd, etc.; schools ending in University, College, etc.
 - **All images** (e.g., profile photos)
 
-Street addresses and demographics are detected only on `Label: value` lines (e.g., `Address: ...`, `Date of Birth: ...`); the value is removed and the label is kept.
+Government IDs (SSS, TIN, PhilHealth, Pag-IBIG, UMID, PhilSys, passport) are **not** detected; add them with `--dry-run` + `--apply`.
+
+Addresses and demographics are detected only on `Label: value` lines (e.g., `Address: ...`, `Civil Status: ...`); the value is removed and the label is kept.
 
 Redacted text is deleted from the PDF (not just covered) and replaced with a black box. Document metadata, links, and other hidden data are also removed. All processing runs locally; no data leaves the machine.
 
@@ -71,7 +75,9 @@ uv run pytest
 
 ## Limitations
 
-- Detection is automatic and can miss items or censor too much (e.g., technology names such as Python, SQL, Docker, or Git tagged as organizations or people; city names in job entries). Use `--dry-run` to review.
+- Detection is rule-based and can miss items or censor too much. Use `--dry-run` to review. Known cases:
+  - Missed: names other than the largest-font line, employers without a company suffix (e.g., "Jollibee"), cities without "City" and without a province/country after them, government IDs.
+  - Over-censored: a job title written directly before a place on the same line (e.g., `Software Engineer, Laguna` is censored as one location).
 - Every occurrence of a detected text is censored anywhere in the document, case-insensitively.
 - Text split across a line break may not be found; the post-redaction check reports this as a failure.
 - Always inspect the output before sharing it.
