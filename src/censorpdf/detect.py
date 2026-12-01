@@ -1,9 +1,12 @@
+import phonenumbers
+
 from censorpdf.constants import (
     COMPANY,
     CONTACT_PATTERNS,
     LABEL_CATEGORIES,
     LABELED,
     LOCATION_PATTERNS,
+    PHONE_REGION,
     SCHOOL,
 )
 
@@ -46,12 +49,20 @@ def _companies(text):
     return [("ORGANIZATION", m[0]) for m in COMPANY.finditer(text)]
 
 
-def _contacts(text):
+def _phones(text):
     return [
+        ("PHONE_NUMBER", m.raw_string)
+        for m in phonenumbers.PhoneNumberMatcher(text, PHONE_REGION)
+    ]
+
+
+def _contacts(text):
+    found = [
         (category, m[0].rstrip("."))
         for category, pattern in CONTACT_PATTERNS
         for m in pattern.finditer(text)
     ]
+    return found + _phones(text)
 
 
 def detect(doc):

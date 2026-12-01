@@ -75,17 +75,9 @@ SCHOOL = re.compile(
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
-# Phone numbers, one alternative per format (separators optional unless shown):
-#   PH mobile:     0917 123 4567, 09171234567, +63 917 123 4567, +639171234567
-#   PH landline:   (02) 8123 4567, 02-8123-4567, (032) 123 4567, +63 2 8123 4567
-#   international: +44 20 7946 0958, +49 30 123456 (requires "+")
-PHONE = re.compile(
-    r"(?<!\d)(?:"
-    r"(?:\+63[ .-]?|0)9\d{2}[ .-]?\d{3}[ .-]?\d{4}"
-    r"|(?:\+63[ .-]?\d{1,2}|\(0\d{1,2}\)|0\d{1,2})[ .-]?\d{3,4}[ .-]?\d{4}"
-    r"|\+\d{1,3}(?:[ .-]\d{1,6}){2,4}"
-    r")(?!\d)"
-)
+# Default region for phone numbers without a country code (phonenumbers library).
+# Numbers with "+<country code>" are recognized for any country.
+PHONE_REGION = "PH"
 
 # Web addresses with a common top-level domain, including Philippine ".ph"
 # (e.g. "site.com.ph"). The lookbehind stops matches inside an email address
@@ -97,7 +89,6 @@ URL = re.compile(
 
 CONTACT_PATTERNS = [
     ("EMAIL_ADDRESS", EMAIL),
-    ("PHONE_NUMBER", PHONE),
     ("URL", URL),
 ]
 
