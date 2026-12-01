@@ -141,6 +141,7 @@ Not replaced (no longer detected): person names other than the largest-font line
   - Dry-run JSON identical to task 15.
 
 ## 21. Wrap-up
-- [ ] README: installation size, detected categories, limitations.
-- [ ] `PLAN.md`: detection section.
-- [ ] Full test run.
+- [x] README: installation size, detected categories, limitations.
+- [x] `PLAN.md`: detection section.
+- [x] Full test run.
+  - 72 passed; CLI exits 0 on all 3 fixtures.
