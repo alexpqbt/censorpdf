@@ -1,7 +1,7 @@
 [project]
 name = "censorpdf"
 version = "0.1.0"
-description = "Add your description here"
+description = "Censor personal and sensitive information in resume/CV PDFs"
 readme = "README.md"
 authors = [
     { name = "Aleksandr", email = "115098095+alexpqbt@users.noreply.github.com" }

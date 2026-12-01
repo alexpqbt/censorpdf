@@ -10,6 +10,8 @@ It detects and permanently removes:
 - **Employer and school names**
 - **All images** (e.g., profile photos)
 
+Street addresses and demographics are detected only on `Label: value` lines (e.g., `Address: ...`, `Date of Birth: ...`); the value is removed and the label is kept.
+
 Redacted text is deleted from the PDF (not just covered) and replaced with a black box. Document metadata, links, and other hidden data are also removed. All processing runs locally; no data leaves the machine.
 
 ## Requirements
@@ -40,7 +42,7 @@ Review detections before censoring:
 uv run censorpdf input.pdf --dry-run -j detections.json
 ```
 
-Edit `detections.json` — delete entries to keep that text, add entries to censor extra text:
+Edit `detections.json` — delete entries to keep that text, add entries to censor extra text. Only `text` is used for censoring; `category` is informational:
 
 ```json
 [
@@ -55,17 +57,22 @@ Then apply the edited list:
 uv run censorpdf input.pdf --apply detections.json -o output.pdf
 ```
 
+Exit codes:
+
+- `0`: success
+- `1`: scanned, missing, or unreadable PDF; invalid detections file; or detected text still present in the output
+- `2`: invalid command-line arguments
+
 ## Development
 
 ```
 uv run pytest
 ```
 
-The program exits with code 1 if any detected text is still present in the output.
-
 ## Limitations
 
-- Detection is automatic and can miss items or censor too much (e.g., technology names tagged as organizations, city names in job entries). Use `--dry-run` to review.
+- Detection is automatic and can miss items or censor too much (e.g., technology names such as Python, SQL, Docker, or Git tagged as organizations or people; city names in job entries). Use `--dry-run` to review.
+- Every occurrence of a detected text is censored anywhere in the document, case-insensitively.
 - Text split across a line break may not be found; the post-redaction check reports this as a failure.
 - Always inspect the output before sharing it.
 
