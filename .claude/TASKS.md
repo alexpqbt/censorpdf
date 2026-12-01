@@ -25,13 +25,13 @@ Works on a given list of strings, so it can be tested before detection exists.
 - [x] Tests: hard-coded PII strings absent from output; no images; metadata and links empty.
 
 ## 4. Detection (`detect.py`)
-- [ ] Presidio `AnalyzerEngine` with `en_core_web_lg` and ORGANIZATION enabled; load once.
-- [ ] Return `(category, text)` for the plan's entity list; deduplicate.
-- [ ] Name rule: largest-font line on page 1.
-- [ ] Demographics rule: label regex; keep label, return value.
-- [ ] School rule: regex for names ending in University/College/Institute/School/Academy.
-- [ ] Drop DATE_TIME unless matched by the demographics rule.
-- [ ] Tests: each fixture's known PII is detected.
+- [x] Presidio `AnalyzerEngine` with `en_core_web_lg` and ORGANIZATION enabled; load once.
+- [x] Return `(category, text)` for the plan's entity list; deduplicate.
+- [x] Name rule: largest-font line on page 1.
+- [x] Labeled-field rule (demographics + address): label regex; keep label, return value.
+- [x] School rule: regex for names ending in University/College/Institute/School/Academy.
+- [x] DATE_TIME not requested from Presidio; DOB comes from the labeled-field rule.
+- [x] Tests: each fixture's known PII is detected.
 
 ## 5. CLI (`cli.py`)
 - [ ] Change `pyproject.toml` script to `censorpdf = "censorpdf.cli:main"`; clear `__init__.py` stub.

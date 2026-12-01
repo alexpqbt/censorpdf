@@ -15,11 +15,11 @@
 1. **Load + check.** Open PDF. If no page has extractable text → exit with "scanned PDFs not supported".
 2. **Extract.** Full text per page.
 3. **Detect** → list of `(category, text)`:
-   - Presidio with ORGANIZATION enabled (ignored by default config): PERSON, EMAIL_ADDRESS, PHONE_NUMBER, URL, LOCATION, ORGANIZATION, CREDIT_CARD, IBAN_CODE, US_SSN, US_PASSPORT, US_DRIVER_LICENSE, DATE_TIME.
+   - Presidio with ORGANIZATION enabled (ignored by default config): PERSON, EMAIL_ADDRESS, PHONE_NUMBER, URL, LOCATION, ORGANIZATION, CREDIT_CARD, IBAN_CODE, US_SSN, US_PASSPORT, US_DRIVER_LICENSE. Spans nested inside a larger span are dropped.
    - Name rule: largest-font line on page 1 (catches all-caps names spaCy misses).
-   - Demographics rule: regex `(Date of Birth|DOB|Age|Nationality|Citizenship|Marital Status|Gender|Religion|Visa)\s*:` captures the rest of the line. Value removed, label kept.
+   - Labeled-field rule: regex `(Address|Date of Birth|DOB|Age|Nationality|Citizenship|Marital Status|Gender|Religion|Visa)\s*:` captures the rest of the line. Value removed, label kept. `Address` is included because Presidio has no street-address recognizer.
    - School rule: regex for names ending in `University|College|Institute|School|Academy`.
-   - DATE_TIME kept only when matched by the demographics rule (otherwise employment dates would be removed).
+   - DATE_TIME is not requested from Presidio (it would remove employment dates); date of birth comes from the labeled-field rule.
 4. **Redact.**
    - For each detected string, `page.search_for(text)` on every page → `add_redact_annot(fill=black)`.
    - Every image box (`page.get_image_rects`) → redaction annotation.
